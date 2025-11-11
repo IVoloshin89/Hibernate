@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/demo-db
+    driver-class-name: org.h2.Driver
+    username: user
+    password: pass
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+  # Отладка
+  logging:
+    level:
+      org.hibernate: DEBUG
+      org.springframework.orm.jpa: DEBUG
