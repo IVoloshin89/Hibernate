@@ -1,9 +1,7 @@
 package ru.netology.Hibernate.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @NoArgsConstructor
@@ -21,19 +19,19 @@ public class Customer {
     private String surname;
 
     @Column(nullable = false)
-    private int age;
+    private Integer age;
 
     @Column(unique = true)
-    private String phone_number;
+    private String phoneNumber;
 
     @Column(nullable = false)
     private String city;
 
-    public Customer(String name, String surname, int age, String phone_number, String city) {
+    public Customer(String name, String surname, Integer age, String phoneNumber, String city) {
         this.name = name;
         this.surname = surname;
         this.age = age;
-        this.phone_number = phone_number;
+        this.phoneNumber = phoneNumber;
         this.city = city;
     }
 
@@ -61,20 +59,20 @@ public class Customer {
         this.surname = surname;
     }
 
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
 
-    public String getPhone_number() {
-        return phone_number;
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public void setPhone_number(String phone_number) {
-        this.phone_number = phone_number;
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getCity() {
