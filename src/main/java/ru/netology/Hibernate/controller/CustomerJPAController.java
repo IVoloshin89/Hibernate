@@ -31,16 +31,16 @@ public class CustomerJPAController {
 
     @GetMapping("/age-less-than/{age}")
     public List<Customer> getCustomerYoungerThan(@PathVariable Integer age) {
-        return customerJpaRepository.findByAgeLessThanOrderByAgeAsc(age);
+        return customerJpaRepository.findByAge(age);
     }
 
     @GetMapping("/findByCity")
     public List<Customer> findAllByCity(@RequestParam String city) {
-        return customerJpaRepository.findByCity(city);
+        return customerJpaRepository.findCustomerByCity(city);
     }
 
     @GetMapping("/name-surname")
     public Optional<Customer> findByNameAndSurname(@RequestParam String name, @RequestParam String surname) {
-        return customerJpaRepository.findByNameAndSurname(name, surname);
+        return customerJpaRepository.findByNameSurname(name, surname);
     }
 }
