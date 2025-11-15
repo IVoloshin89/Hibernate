@@ -29,14 +29,14 @@ public class CustomerController {
         return customerRepository.getPersonsByCity(city);
     }
 
-    @PostMapping("/save")
-    public Customer insert(@RequestBody Customer customer){
-        if(customerRepository.findById(customer.getId())==null){
-            return customerRepository.save(customer);
-        }else {
-            return customerRepository.update(customer);
-        }
-    }
+//    @PostMapping("/save")
+//    public Customer insert(@RequestBody Customer customer){
+//        if(customerRepository.findById(customer.getId())==null){
+//            return customerRepository.save(customer);
+//        }else {
+//            return customerRepository.update(customer);
+//        }
+//    }
 
     @GetMapping("/all")
     public List<Customer> findAll(){
